@@ -1,93 +1,70 @@
 # Sharing with Friends
 
-The **Share** page has everything about sharing in one place: your Martlet network, friends, API keys, your language models and the hosts friends share with you. Your own work always comes first, and you can stop any sharing at once.
+**Status:** Implemented
+**Last Updated:** 2026-11-13
+**Audience:** Users
+**Last verified:** 2026-11-13 against b1688a8de
+**Code:** `src/Martlet.Desktop/MainWindow.ShareLinks.cs`, `src/Martlet.Desktop/MainWindow.ShareLinks.ChangeShareLinkHostAsync.cs`, `src/Martlet.Desktop/MainWindow.FrontDoor.cs`, `src/Martlet.Desktop/OpenAiDialogs.cs`, `src/Martlet.Gateway/GatewaySecurity.cs`
 
-## The Share page
-
-| Card | What it does |
-| --- | --- |
-| **Your Martlet network** | Your own computers. **Allow** or **Turn down** a computer that asks to join, and set a host's **Outside addresses**. |
-| **Friends** | Share your hosts with a friend's Martlet. It shows once you have a host. |
-| **Share your language models** | Let other people's apps use the models your hosts run. |
-| **Apps and API keys** | Keys for Home Assistant, scripts and other apps. Each key works on every host in your network. |
-| **Hosts shared with this PC** | The hosts that friends share with you. |
+The **Share** page lets you share hosts with friends and give other apps access to your hosts. Share links and keys give access to anyone who has them. Send them privately.
 
 ## Share your hosts with a friend
 
 1. Open **Share › Friends** and choose **Make a share link**.
-2. Type your friend's name.
-3. Keep **All my hosts, also the ones I add later**, or clear it and choose the hosts.
-4. Choose **Make link**, copy the link and send it to your friend in a private message.
-5. Your friend clicks the link, or pastes it in **Share › Hosts shared with this PC › Accept a share link**.
+2. Enter your friend's name. Choose all your hosts, including future hosts, or select specific hosts.
+3. Choose **Make link**. Copy the link and send it to your friend privately.
+4. Your friend opens the link or pastes it under **Share › Hosts shared with this PC › Accept a share link**.
 
-Your friend's Martlet can then use your hosts' engines: thinking, listening, speaking, lip-sync and reading. Picture making and singing are not shared.
+The link gives access to the selected hosts' engines, not your settings, memories or API keys. Your friend does not join your Martlet network. Your own work has priority.
 
-- Your friend never joins your Martlet network. They never get your settings, memories, voices, logs, API keys or other computers. Their Martlet uses its own keys for online services.
-- Your own requests come first. When you need the same graphics card, your request stops theirs.
-- **Share › Friends** lists each friend, the hosts you share with them and their computers. Use **Copy link**, **Share** *host* or **Stop sharing** *host* on their row. **Stop link** ends the link on every host at once.
-- A friend can also sign in to a host with their own Google, Microsoft, Discord or Steam account. Set up that provider on the host and send them the host's invite ([below](#use-your-hosts-from-outside-your-home)). After they sign in once, they show in **Friends**: choose **Share** *host*.
+**Copy link** works on the computer that made the link. If a host has no outside address, your friend can reach it only on your home network. Set up outside access and copy the link again if necessary.
 
-Anyone who has the link can use what it shares. Send it only to your friend.
+Choose **Stop link** to stop sharing the link. A host that does not answer receives the change when it next answers. For a link with selected hosts, you can also change the hosts it shares.
 
 ## Use a friend's hosts
 
-**Share › Hosts shared with this PC** lists each host a friend shares with you. It shows the engines and the language models that the host offers.
-
-- Choose **Use for thinking**, **Use for listening**, **Use for speaking**, **Use for lip-sync** or **Use for reading** to give a job to it. This choice is for this PC only.
-- **Forget** gives the jobs back and removes the host.
-- Your friend's own work comes first. When they need their host, your Martlet uses your own computers or tries again later.
-- Your friend's host sees the requests that this PC sends there, but never your settings or memories.
+Open **Share › Hosts shared with this PC** to see a friend's hosts. Choose a host for an available job there. The choice applies to this PC, not your other computers. Your friend's own work has priority. **Forget** removes the host from this PC.
 
 ## Use your hosts from outside your home
 
-Your laptop can be a companion PC away from home while your hosts at home do the work. A friend outside your home needs the same setup.
+A computer away from home needs a way to reach the host and permission to use it. Set up sign-in on the host first. An owner account with an authenticator or a sign-in provider can provide sign-in. Use **Sign-in from outside** to make an invite. The invite does not contain a secret.
 
-1. Set up sign-in on the host. Open **Devices › Add a computer**, go to **Roles**, choose the host and choose **Sign-in from outside**. Make an owner account with a password and an authenticator app, and keep the recovery codes. Or set up a sign-in provider (Google, Microsoft, Discord, Steam or your own OpenID Connect provider). Martlet saves a provider on every host.
-2. Give the host an outside address:
-   - The best way is a private network such as Tailscale, ZeroTier or WireGuard. Add the host's address on it (for example `100.101.102.103:9443`) as an outside address. Nothing opens to the internet.
-   - For this PC's host service, select this PC on the Devices map and choose **Outside access for this PC's host service**. Tick **Let Martlet open a port on my router for it (UPnP)** and choose **Save and restart gateway**. If your internet provider shares your address with other homes, use Tailscale.
-   - For another host, choose **Outside access** on the map or **Outside addresses** in **Share › Your Martlet network**. Forward the port on your router yourself.
-3. In **Sign-in from outside**, choose **Make invite** and copy it. The invite holds no secret.
-4. On the laptop, open **Devices › Add a computer › Join with an invite**. Paste the invite, choose **Connect** and sign in. The laptop then joins your Martlet network by itself.
+Give the host an outside address, such as an address on a private network. On the other computer, open **Devices › Add a computer › Join with an invite**, paste the invite and sign in. A friend's invite can instead give access to a shared host.
 
-A host gets outside addresses only after you set up its sign-in. Every request from outside still needs a pairing, a sign-in or a share link. After a few wrong tries, the host makes each new try wait longer.
+### Outside addresses
+
+Open **Outside addresses** on a host under **Share › Your Martlet network**, or use **Outside access** on the Devices map. Enter up to four addresses, separated by commas. An address includes its port. An empty list removes the outside addresses.
+
+Your computers try the home address first and check the same host key for an outside address. A proxy that ends the encrypted connection cannot be used for this paired connection. Outside access is paused if the host has no usable sign-in. See the [network guide](https://github.com/throndir2/Martlet/blob/main/docs/NETWORK.md) for router and container settings.
 
 ## Share your language models
 
-People who don't use Martlet can use the models your hosts run with Ollama (the Thinking and Thinking pool roles). They use any app that works with the OpenAI API, such as Open WebUI, SillyTavern or the OpenAI Python library.
+Apps that use the OpenAI-compatible API can use the language models your hosts offer.
 
 1. Open **Share › Share your language models** and choose **Give someone access**.
-2. Type who the key is for.
-3. Under **Their requests**, choose **Your Martlet first (recommended)** or **Same priority as your background work**.
-4. Choose when the key **Expires**: never, in 30 days, in 90 days or in a year.
-5. Choose **Make key**. Copy the text that Martlet shows and send it in a private message. It has the address, the key, the models and a first request.
+2. Enter a name, choose the request priority and expiry, then choose **Make key**.
+3. Copy the details and send them privately. Martlet cannot show the key again.
 
-Martlet does not keep the key and cannot show it again. You can change a key's priority on its row at any time. **Revoke** stops the key on every host, also its running requests.
-
-- With **Your Martlet first**, any request of yours stops theirs. With the other choice, they run beside your background work, but your conversations still stop them.
-- Their requests use the same context size as yours, so your host never loads its model again for them.
-- Your cloud models and API keys are never shared. A key also never reaches your settings, memories, voices, characters or logs.
+**Your Martlet first** puts your work ahead of their requests. **Same priority as your background work** lets their requests run beside background work; live conversations still come first. Revoke a lost key and make another. The key does not give access to your settings, memories, voices, other engines or cloud model keys.
 
 ## One address for all your hosts
 
-Apps outside your home need an `https` address with a real certificate. Put a reverse proxy (Nginx or Caddy) in front of one host that is always on. That host runs a request when it has the model. Otherwise it sends the request to the host that has it.
+A public HTTPS address can send requests to a host's **front door**. The front door serves the OpenAI-compatible API and Martlet's web page. It can forward requests for a model to another host.
 
-1. Choose a name, for example `llm.example.com`, and point it at your home's internet address in your DNS.
-2. Make your router send TCP port 443 to the proxy computer.
-3. Choose **Show proxy setup**. Copy the Nginx or Caddy setup to the proxy. Caddy gets the certificate by itself; for Nginx, use certbot.
-4. Type the address in **Address to give people**, choose the host in **sends to** and choose **Save**. Your other computers get the same address.
+### Open the front door
 
-The proxy sends only the OpenAI API. Pairing and sign-in stay at home. At home, an app that can skip certificate checks can also use `https://<host>:9443/v1`.
+1. Open **Share › Share your language models**.
+2. Under **Front door**, choose a host and a port. Use a port from 1024 to 65535, other than that host's gateway port.
+3. Choose **Open front door** and confirm. The gateway restarts.
+
+Choose **Show setup** for proxy and tunnel instructions. Point the public address at the front door, not the gateway port. Save the address under **Address to give people**, then choose **Check address**. See the [OpenAI-compatible endpoint guide](https://github.com/throndir2/Martlet/blob/main/docs/OPENAI_ENDPOINT.md) for details.
+
+### Get an https address
+
+Choose **Show setup** for instructions for Tailscale Funnel, a reverse proxy or Cloudflare Tunnel. The public address needs a trusted certificate. Save the address and choose **Check address**. The [endpoint guide](https://github.com/throndir2/Martlet/blob/main/docs/OPENAI_ENDPOINT.md) describes the options.
 
 ## Apps and API keys
 
-Choose **Create API key** to let Home Assistant, a script or another app use your hosts. Name the key after the app, and choose what it may do and when it expires. Martlet shows the key once. **Revoke** stops it everywhere.
+Use **Share › Apps and API keys › Create API key** to give an app its own access. Choose only the permissions it needs. Copy the key when it is shown. You cannot see it again. Use **Revoke** to remove access; hosts that are offline receive the change when they answer.
 
-## Privacy and safety
-
-- Send share links, invites and keys only in private messages.
-- Stop sharing at any time: **Stop link**, **Stop sharing**, **Revoke** or **Remove from network**.
-- Prefer a private network such as Tailscale to an open router port.
-- Martlet's own computers check each host's key. A proxy that ends the encrypted connection works only for the OpenAI API, not for your own computers.
-
-More detail: [OpenAI-compatible endpoint](https://github.com/throndir2/Martlet/blob/main/docs/OPENAI_ENDPOINT.md), [Network: sharing with a link and with friends](https://github.com/throndir2/Martlet/blob/main/docs/NETWORK.md#sharing-with-a-link), [Reaching your network from outside home](https://github.com/throndir2/Martlet/blob/main/docs/NETWORK.md#reaching-your-network-from-outside-home), [API keys](https://github.com/throndir2/Martlet/blob/main/docs/API.md).
+For details, see [API keys](https://github.com/throndir2/Martlet/blob/main/docs/API.md) and [Network](https://github.com/throndir2/Martlet/blob/main/docs/NETWORK.md).
